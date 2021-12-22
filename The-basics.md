@@ -7,7 +7,8 @@ Variables represent storage locations. Every variable has a type that determines
 C# is a strongly typed language. Every variable and constant has a type, as does every expression that evaluates to a value.
 
 ``` C#
-string firstName = "Steve"; // variable declared (string) and initialized (given a value)
+// variable declared (string) and initialized (given a value)
+string firstName = "Steve";
 ```
 
 C# provides a standard set of built-in types. These represent integers, floating point values, Boolean expressions, text characters, decimal values, and other types of data. There are also built-in string and object types, see [Built-in types](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types).
@@ -169,3 +170,7 @@ System.Collections.Generic is a namespace and List is a class in that namespace.
 When creating namespaces for your own code, do follow these [namespace naming guidelines](https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/names-of-namespaces).
 
 Instead of prefixing classes with the namespace, the namespace can be *declared* with the [using](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-directive) directive.
+
+### Attributes
+
+dsd

@@ -36,9 +36,9 @@ Reference types are passed by reference, whereas value types are passed by value
 
 CONSIDER defining a struct (value type), rather than a class (reference type), when:
 
-* instances of the type are small and commonly short-lived or are commonly embedded in other objects.
+* Instances of the type are small and commonly short-lived or are commonly embedded in other objects.
 
-* the type has *all* of the following characteristics:
+* The type has *all* of the following characteristics:
   * It logically represents a single value, similar to primitive types (int, double, etc.).
   * It has an instance size under 16 bytes.
   * It is immutable.
@@ -70,7 +70,7 @@ There are only a few [built-in reference types](https://docs.microsoft.com/en-us
 
 * object
 
-  All types, predefined and user-defined, reference types and value types, inherit directly or indirectly from [object](https://docs.microsoft.com/en-us/dotnet/api/system.object?view=net-5.0)
+  All types, predefined and user-defined, reference types and value types, inherit directly or indirectly from [object](https://docs.microsoft.com/en-us/dotnet/api/system.object?view=net-5.0).
 
 * string
 
@@ -111,19 +111,11 @@ An [enumeration type](https://docs.microsoft.com/en-us/dotnet/csharp/language-re
 
 There are many advantages to using enums in your code:
 
-* **Readability**
+* **Readability**; Easier to understand code referring to Days.Weekend, rather than the value 96.
 
-  much easier to understand code referring to Days.Weekend, rather than the value 96
+* **Maintainability** Easier to perform search / replace.
 
-* **Maintainability**
-
-  easier to perform search / replace
-
-* **Safer**
-
-  limited set of values to choose from
-  
-  allows the [IntelliSense of the IDE](https://docs.microsoft.com/en-us/visualstudio/ide/using-intellisense?view=vs-2019) to autofill cases for switch statements
+* **Safer** Limited set of values to choose from. Allows the [IntelliSense of the IDE](https://docs.microsoft.com/en-us/visualstudio/ide/using-intellisense?view=vs-2019) to autofill cases for switch statements.
 
 ```csharp
 public enum Day
@@ -170,7 +162,3 @@ System.Collections.Generic is a namespace and List is a class in that namespace.
 When creating namespaces for your own code, do follow these [namespace naming guidelines](https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/names-of-namespaces).
 
 Instead of prefixing classes with the namespace, the namespace can be *declared* with the [using](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-directive) directive.
-
-### Attributes
-
-dsd

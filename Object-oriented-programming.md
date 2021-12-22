@@ -92,7 +92,7 @@ You can instantiate and initialize class or struct objects, and collections of o
 
 ``` C#
 // see Manager class defined above, the boss object's ClearanceLevel is initialized to 11 as part of the object creation
-var boss = new Manager(new DateTime(1970, 1, 1), "Captain America") { ClearanceLevel = 11 };
+var boss = new Manager(new DateTime(1918, 7, 4), "Captain America") { ClearanceLevel = 11 };
 ```
 
 ## Anonymous Types

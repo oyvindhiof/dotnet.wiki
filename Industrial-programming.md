@@ -1,15 +1,18 @@
 
+## Coding guidelines
 
-## Guidelines
+Following a consistent set of naming conventions in developing code can be a major contribution to the code's usability. It allows the code to be used by many developers on widely separated projects. Beyond consistency of form, names of elements must be easily understood and must convey the function of each element.
 
-Coding conventions serve the following purposes:
+[Coding conventions](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions) serve the following purposes:
 
 * They create a consistent look to the code, so that readers can focus on content, not layout.
 * They enable readers to understand the code more quickly by making assumptions based on previous experience.
 * They facilitate copying, changing, and maintaining the code.
 * They demonstrate C# best practices.
 
-[C# Coding Conventions](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
+All code should be in English!
+
+*Tip:* Use a [spellchecker](https://marketplace.visualstudio.com/items?itemName=EWoodruff.VisualStudioSpellCheckerVS2017andLater) to get the spelling right ✓
 
 ### Identifier names
 
@@ -17,6 +20,19 @@ An identifier is the name you assign to a type (class, interface, struct, delega
 
 * Identifiers must start with a letter, or _.
 * Identifiers may contain Unicode letter characters.
+
+[Capitalize identifiers](https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/capitalization-conventions) as follows:
+
+* The *PascalCasing* convention, used for **all identifiers except parameter names**, capitalizes the first character of each word (including acronyms over two letters in length):
+  ```csharp
+  FileStream StringBuilder Days
+  ```
+* The *camelCasing* convention, used **only for parameter names, (private) fields and method variables**, capitalizes the first character of each word except the first word:
+  ```csharp
+  public User(DateTime dateOfBirth, string userName) : base(dateOfBirth) { UserName = userName; }
+  ```
+
+See the detailed [naming guidelines](https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/naming-guidelines) for more information on the subject.
 
 ### Naming conventions
 
@@ -26,9 +42,6 @@ Use the identifier naming conventions:
 * Attribute types end with the word Attribute.
 * Enum types use a singular noun for non-flags, and a plural noun for flags.
 * Identifiers shouldn't contain two consecutive _ characters. Those names are reserved for compiler-generated identifiers.
-
-more støff on pascal/camel case
-
 
 ### Layout conventions
 
@@ -50,30 +63,37 @@ Good layout uses formatting to emphasize the structure of your code and to make 
 * Don't create formatted blocks of asterisks around comments.
 * Ensure all public members have the necessary XML comments providing appropriate descriptions about their behaviour.
 
+*Tip:* Use a documentation tool like [GhostDoc](https://submain.com/ghostdoc/) to generate XML comments.
+
 ### Coding conventions
 
 * Use string interpolation to concatenate short strings, as shown in the following code.
-
   ```csharp
   string displayName = $"{LastName}, {FirstName}";
   ```
-
-* Use implicit typing for local variables when the type of the variable is obvious from the right side of the assignment, or when the precise type is not important. Don't use var when the type is not apparent from the right side of the assignment. Don't assume the type is clear from a method name. A variable type is considered clear if it's a new operator or an explicit ca
-
+* Use implicit typing for local variables when the type of the variable is obvious from the right side of the assignment, or when the precise type is not important. Don't use var when the type is not apparent from the right side of the assignment. Don't assume the type is clear from a method name. A variable type is considered clear if it's a new operator or an explicit cast.
 * Use implicit typing to determine the type of the loop variable in for loops.
-
 * Don't use implicit typing to determine the type of the loop variable in foreach loops.
-
 * In general, use int rather than unsigned types. The use of int is common throughout C#, and it is easier to interact with other libraries when you use int.
-
-* Use [Func<> and Action<>](Delegates and lambdas) instead of defining delegate types.
-
-
-
-
-STøff fra https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions#language-guidelines
-
-## Quality measures
-
-## Robustness
-
+* Use [Func<> and Action<>](https://docs.microsoft.com/en-us/dotnet/standard/delegates-lambdas) instead of defining delegate types.
+* Use a try-catch statement for most exception handling.
+* Simplify your code by using the C# [using statement](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-statement).
+  ```csharp
+  using Font font3 = new Font("Arial", 10.0f);
+  byte charset3 = font3.GdiCharSet;
+  ```
+* To avoid exceptions and increase performance by skipping unnecessary comparisons, use && instead of & and || instead of | when you perform comparisons.
+* [LINQ queries](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions#linq-queries)
+  * Use meaningful names for query variables.
+  * Use aliases to make sure that property names of anonymous types are correctly capitalized, using Pascal casing.
+  * Rename properties when the property names in the result would be ambiguous.
+  * Use implicit typing in the declaration of query variables and range variables.
+  * Align query clauses under the from clause.
+  * Use where clauses before other query clauses to ensure that later query clauses operate on the reduced, filtered set of data.
+  * Use multiple from clauses instead of a join clause to access inner collections.
+  ```csharp
+  var scoreQuery = from student in students
+                   from score in student.Scores
+                   where score > 90
+                   select new { Last = student.LastName, score }  ;
+    ```  

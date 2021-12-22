@@ -124,8 +124,8 @@ There are many advantages to using enums in your code:
   
   allows the [IntelliSense of the IDE](https://docs.microsoft.com/en-us/visualstudio/ide/using-intellisense?view=vs-2019) to autofill cases for switch statements
 
-``` C#
-public enum Days
+```csharp
+public enum Day
 {
     Monday,
     Tuesday,

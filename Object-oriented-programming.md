@@ -111,7 +111,7 @@ Console.WriteLine(v.Amount + v.Message);
 
 You can "extend" a class without creating a derived class by creating a separate type. That type contains methods that can be called as if they belonged to the original type.
 
-``` C#
+``` csharp
 public static class MyExtensions
 {
     public static int WordCount(this String str) => str.Split(new char[] { ' ', '.', '?' }, StringSplitOptions.RemoveEmptyEntries).Length;

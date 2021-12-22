@@ -165,4 +165,16 @@ Instead of prefixing classes with the namespace, the namespace can be *declared*
 
 ### Attributes
 
-dsd
+Attributes provide a powerful method of associating metadata, or declarative information, with code. One example of an attribute is the Flags attribute, described for enums above.
+
+You specify an attribute by placing the name of the attribute enclosed in square brackets ([]) above the declaration of the entity to which it applies:
+
+```csharp
+[Flags]
+public enum Days
+{
+  // more code
+}
+```
+
+For more information on use and declaration of attributes, see the [Attributes](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/attributes/#common-uses-for-attributes) section.

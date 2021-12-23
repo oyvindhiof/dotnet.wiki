@@ -100,7 +100,7 @@ Good layout uses formatting to emphasize the structure of your code and to make 
 
 ## UX guidelines
 
-Part of the course is to build an App, a windows desktop app. Microsoft offers several technologies to create an app for Windows 11, see [Overview of app development options](https://docs.microsoft.com/en-us/windows/apps/get-started).
+Part of the course is to build an app, a windows desktop app. Microsoft offers several technologies to create an app for Windows 11, see [Overview of app development options](https://docs.microsoft.com/en-us/windows/apps/get-started).
 
 The Windows UI Library (WinUI) 3 is the latest and recommended user interface (UI) framework for Windows desktop apps.
 
@@ -113,3 +113,37 @@ We recommend using the [WinUI 3 Controls Gallery app](https://www.microsoft.com/
 ![WinUI 3 Controls Gallery app](.images/WinUi-3-Controls-Gallery.png)
 
 We will also be using the [Windows Template Studio](https://marketplace.visualstudio.com/items?itemName=WASTeamAccount.WindowsTemplateStudio) extension for Visual Studio to create the WinUI 3 app, giving a well-formed starting point, with readable code that incorporates great development features while implementing proven patterns and best practices.
+
+## Quality measures
+
+The Visual Studio IDE offers a number of features to guide you to high quality coding.
+
+### Code clean-up
+
+You can define code style settings per-project, or for all code you edit in Visual Studio on the text editor Options page. For C# code, you can also configure Visual Studio to apply these [code style preferences](https://docs.microsoft.com/en-us/visualstudio/ide/code-styles-and-code-cleanup?view=vs-2019) using the Code Cleanup command. You can also [enforce the .NET coding conventions on build](https://docs.microsoft.com/en-us/visualstudio/ide/code-styles-and-code-cleanup?view=vs-2019) for all .NET projects. At build time, .NET code style violations will appear as warnings or errors with an "IDE" prefix. This enables you to strictly enforce consistent code styles in your codebase.
+
+### Code analysis
+
+The .NET compiler inspect your code for code quality issues. If rule violations are found by an analyzer, they're reported as a suggestion, warning, or error, depending on how each rule is configured. Code analysis violations appear with the prefix "CA" or "IDE" to differentiate them from compiler errors.
+
+![analysis violations](.images/Analyzer.png)
+
+Analyzer rules have default severity and suppression state that can be overwritten and customized for your project, see [setting analyzer severities and suppressing analyzer violations](https://docs.microsoft.com/en-us/visualstudio/code-quality/use-roslyn-analyzers?view=vs-2019) for more information.
+
+### Code metrics
+
+Code metrics is a set of software measures that provide insight into code. Bad metrics indicate that the code should be reworked or might require thorough testing. Visual Studio calculates the following measures:
+
+* **Maintainability Index** - Calculates an index value between 0 and 100 that represents the relative ease of maintaining the code. A *high value means better maintainability*. For more information, see [Maintainability index range and meaning](https://docs.microsoft.com/en-us/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning?view=vs-2019).
+
+* [**Cyclomatic Complexity**](https://en.wikipedia.org/wiki/Cyclomatic_complexity) - Measures the structural complexity of the code. It is created by calculating the number of different code paths in the flow of the program. Lower numbers are better.
+
+* Depth of Inheritance - Indicates the number of different classes that inherit from one another, all the way back to the base class. Depth of Inheritance is similar to class coupling in that a change in a base class can affect any of its inherited classes. The higher this number, the deeper the inheritance and the higher the potential for base class modifications to result in a breaking change. For Depth of Inheritance, a low value is good and a high value is bad.
+
+* Class Coupling - Measures the coupling to unique classes through parameters, local variables, return types, method calls, generic or template instantiations, base classes, interface implementations, fields defined on external types, and attribute decoration. Good software design dictates that types and methods should have high cohesion and low coupling. High coupling indicates a design that is difficult to reuse and maintain because of its many interdependencies on other types. For more information, see [Class coupling](https://docs.microsoft.com/en-us/visualstudio/code-quality/code-metrics-class-coupling?view=vs-2019).
+
+* Lines of Source code - Indicates the exact number of source code lines that are present in your source file, including blank lines.
+
+* Lines of Executable code - Indicates the approximate number of executable code lines or operations. This is a count of number of operations in executable code.
+
+Metrics data can be calculated on your code by [enabling metrics rules in the analyzer](https://docs.microsoft.com/en-us/visualstudio/code-quality/how-to-generate-code-metrics-data?view=vs-2019#net-code-quality-analyzers-code-metrics-rules) (described above), running it from the [menu](https://docs.microsoft.com/en-us/visualstudio/code-quality/how-to-generate-code-metrics-data?view=vs-2019#calculate-code-metrics-menu-command) or the [command line](https://docs.microsoft.com/en-us/visualstudio/code-quality/how-to-generate-code-metrics-data?view=vs-2019#command-line-code-metrics).

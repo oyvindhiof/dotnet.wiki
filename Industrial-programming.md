@@ -147,3 +147,13 @@ Code metrics is a set of software measures that provide insight into code. Bad m
 * Lines of Executable code - Indicates the approximate number of executable code lines or operations. This is a count of number of operations in executable code.
 
 Metrics data can be calculated on your code by [enabling metrics rules in the analyzer](https://docs.microsoft.com/en-us/visualstudio/code-quality/how-to-generate-code-metrics-data?view=vs-2019#net-code-quality-analyzers-code-metrics-rules) (described above), running it from the [menu](https://docs.microsoft.com/en-us/visualstudio/code-quality/how-to-generate-code-metrics-data?view=vs-2019#calculate-code-metrics-menu-command) or the [command line](https://docs.microsoft.com/en-us/visualstudio/code-quality/how-to-generate-code-metrics-data?view=vs-2019#command-line-code-metrics).
+
+The thresholds given in the table below will give a good indication if your code has issues. Stay in the green! Keep clear of the red! 🤓
+
+| Metric | Green | Yellow | Red
+| --- | --- | --- | ---
+| Maintainability Index	| 100-60 | 60-20 | <20
+| Cyclomatic complexity | <10 | 10-20 | >20
+| Depth of Inheritance | <10 | 10-20 | >20
+| Class Coupling | <10 | 10-20 | >20
+| Lines of Executable Code | <10 | 10-30 | >30

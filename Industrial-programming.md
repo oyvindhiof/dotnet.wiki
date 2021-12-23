@@ -10,7 +10,7 @@ Following a consistent set of naming conventions in developing code can be a maj
 * They facilitate copying, changing, and maintaining the code.
 * They demonstrate C# best practices.
 
-All code should be in English!
+**All code must be in English!**
 
 *Tip:* Use a [spellchecker](https://marketplace.visualstudio.com/items?itemName=EWoodruff.VisualStudioSpellCheckerVS2017andLater) to get the spelling right ✓
 
@@ -97,3 +97,19 @@ Good layout uses formatting to emphasize the structure of your code and to make 
                    where score > 90
                    select new { Last = student.LastName, score }  ;
     ```  
+
+## UX guidelines
+
+Part of the course is to build an App, a windows desktop app. Microsoft offers several technologies to create an app for Windows 11, see [Overview of app development options](https://docs.microsoft.com/en-us/windows/apps/get-started).
+
+The Windows UI Library (WinUI) 3 is the latest and recommended user interface (UI) framework for Windows desktop apps.
+
+The WinUI 3 technology incorporates the [Fluent Design System](https://www.microsoft.com/design/fluent/#/windows) into all experiences, controls, and styles, WinUI provides consistent, intuitive, and accessible experiences using the latest UI patterns.
+
+Extensive UX guidelines can be found in the [Design and code Windows apps](https://docs.microsoft.com/en-gb/windows/apps/design/) documentation.
+
+We recommend using the [WinUI 3 Controls Gallery app](https://www.microsoft.com/en-us/p/winui-3-controls-gallery/9p3jfpwwdzrc) and the [Microsoft To Do app](https://www.microsoft.com/en-us/p/microsoft-to-do-lists-tasks-reminders/9nblggh5r558) as inspiration for good UX design.
+
+![WinUI 3 Controls Gallery app](.images/WinUi-3-Controls-Gallery.png)
+
+We will also be using the [Windows Template Studio](https://marketplace.visualstudio.com/items?itemName=WASTeamAccount.WindowsTemplateStudio) extension for Visual Studio to create the WinUI 3 app, giving a well-formed starting point, with readable code that incorporates great development features while implementing proven patterns and best practices.

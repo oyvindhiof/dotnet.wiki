@@ -157,3 +157,53 @@ The thresholds given in the table below will give a good indication if your code
 | Depth of Inheritance | <10 | 10-20 | >20
 | Class Coupling | <10 | 10-20 | >20
 | Lines of Executable Code | <10 | 10-30 | >30
+
+## Robustness
+
+### Defensive Programming
+
+* Safeguard input data
+  * Use a control that **only** allows values of the correct type to be entered, e.g., use the [DatePicker](https://docs.microsoft.com/en-gb/windows/winui/api/microsoft.ui.xaml.controls.datepicker?view=winui-3.0) to enter a date, the [ToggleSwitch](https://docs.microsoft.com/en-gb/windows/winui/api/microsoft.ui.xaml.controls.toggleswitch?view=winui-3.0) to enter a boolean or the [RatingControl](https://docs.microsoft.com/en-gb/windows/winui/api/microsoft.ui.xaml.controls.ratingcontrol?view=winui-3.0) to enter a rating.
+  * Validate any data that the user enters before the data is processed. Inform the user of any discrepancies in the data quality (and make sure they are corrected before proceeding).
+  * Validate any data that are received through your APIs (REST endpoints). Return a [400 Bad Request](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes#4xx_client_errors) to inform the client of any discrepancies in the data quality.
+  * Validate parameters that enter your library code before any execution of business code. Throw an [ArgumentException](https://docs.microsoft.com/en-us/dotnet/api/system.argumentexception?view=net-5.0) or any of the derived exception classes to inform the client of any discrepancies in the parameters provided.
+
+* Handle *anticipated* deviations (potential exceptions)
+
+  The creation of an exception is an expensive task in .NET, it is therefore better practice to avoid the exception by checking for situations that might cause an exception beforehand. This is crucial when working with code that must be performant. Typical exception situation could be:
+  
+  * Missing Directory / File
+  * Lack of database connectivity
+  * Lost database connection
+
+  ```csharp
+  // Safeguard parameter
+  if (string.IsNullOrEmpty(filePath))
+      throw new ArgumentException("The filePath cannot be empty.", nameof(filePath));
+
+  // Verify that the file exists, or at least the directory
+  if (!File.Exists(filePath))
+  {
+      directoryPath = Path.GetDirectoryName(filePath);
+      if (string.IsNullOrEmpty(filePath))
+          throw new ArgumentException("The directory cannot be empty.", nameof(filePath));
+
+      if (!Directory.Exists(directoryPath))
+      {
+          // We'll let the caller handle any issues with creation of the directory
+          Directory.CreateDirectory(directoryPath);
+      }
+  }
+
+  // The file or at least the directory exists, it is now safe to append text to the file
+  using StreamWriter sw = File.AppendText(filePath);
+  sw.WriteLine(text);
+  ```
+
+* Guard against SQL injection
+
+  SQL injection is a code injection technique used to attack data-driven applications, in which malicious SQL statements are inserted into an entry field for execution, see [Technical implementations](https://en.wikipedia.org/wiki/SQL_injection#Technical_implementations) for more information.
+
+  Frameworks like [Entity Framework Core] used in this course, can *help* guard against these attacks, but are not foolproof,see [Prevent SQL injection attacks](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/ef/security-considerations#prevent-sql-injection-attacks).
+
+  The solution is to use parameterized queries see [passing parameters in EF Core raw sql queries](https://docs.microsoft.com/en-us/ef/core/querying/raw-sql#passing-parameters) and [ADO.NET passing parameters](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlcommand.parameters?view=dotnet-plat-ext-6.0&viewFallbackFrom=net-5.0#definition).

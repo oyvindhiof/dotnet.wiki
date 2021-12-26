@@ -170,7 +170,7 @@ The thresholds given in the table below will give a good indication if your code
 
 * Handle *anticipated* deviations (potential exceptions)
 
-  The creation of an exception is an expensive task in .NET, it is therefore better practice to avoid the exception by checking for situations that might cause an exception beforehand. This is crucial when working with code that must be performant. Typical exception situation could be:
+  The creation of an exception is an expensive task in .NET, it is therefore better practice to avoid the exception by checking for situations that might cause an exception beforehand. This is crucial when working with code that must be performant. Typical exception situations could be:
   
   * Missing Directory / File
   * Lack of database connectivity
@@ -204,6 +204,8 @@ The thresholds given in the table below will give a good indication if your code
 
   SQL injection is a code injection technique used to attack data-driven applications, in which malicious SQL statements are inserted into an entry field for execution, see [Technical implementations](https://en.wikipedia.org/wiki/SQL_injection#Technical_implementations) for more information.
 
-  Frameworks like [Entity Framework Core] used in this course, can *help* guard against these attacks, but are not foolproof,see [Prevent SQL injection attacks](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/ef/security-considerations#prevent-sql-injection-attacks).
+  Frameworks like [Entity Framework Core](https://docs.microsoft.com/en-us/ef/core/) used in this course, can *help* guard against these attacks, but are not foolproof,see [Prevent SQL injection attacks](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/ef/security-considerations#prevent-sql-injection-attacks).
 
   The solution is to use parameterized queries see [passing parameters in EF Core raw sql queries](https://docs.microsoft.com/en-us/ef/core/querying/raw-sql#passing-parameters) and [ADO.NET passing parameters](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlcommand.parameters?view=dotnet-plat-ext-6.0&viewFallbackFrom=net-5.0#definition).
+
+### Exception Handling

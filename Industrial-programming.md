@@ -209,3 +209,100 @@ The thresholds given in the table below will give a good indication if your code
   The solution is to use parameterized queries see [passing parameters in EF Core raw sql queries](https://docs.microsoft.com/en-us/ef/core/querying/raw-sql#passing-parameters) and [ADO.NET passing parameters](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlcommand.parameters?view=dotnet-plat-ext-6.0&viewFallbackFrom=net-5.0#definition).
 
 ### Exception Handling
+
+[Exceptions](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/) are used to indicate that an error has occurred while running the program. Exception handling uses the try, catch, and finally keywords to try actions that may not succeed, to handle failures when you decide that it's reasonable to do so, and to clean up resources afterward.
+
+* [try-catch](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/try-catch)
+* [try-finally](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/try-finally)
+* [try-catch-finally](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/try-catch-finally)
+
+Use a try block around the statements that might throw exceptions, see [Exception Handling](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/exception-handling). You can find out what exceptions a method might throw by examining the exceptions section, see e.g., the exceptions section for the [File.WriteAllText](https://docs.microsoft.com/en-us/dotnet/api/system.io.file.writealltext).
+
+See the [Exceptions Overview](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/#exceptions-overview) for good guidance.
+
+If the statement that throws an exception isn't within a try block or if the try block that encloses it has no matching catch block, the runtime checks the calling method for a try statement and catch blocks. The runtime continues up the calling stack, searching for a compatible catch block. After the catch block is found and executed, control is passed to the next statement after that catch block.
+
+A try statement can contain more than one catch block. The first catch statement that can handle the exception is executed; any following catch statements, even if they're compatible, are ignored. Order catch blocks from most specific (or most-derived) to least specific. Before the catch block is executed, the runtime checks for finally blocks. Finally blocks enable the programmer to clean up any ambiguous state that could be left over from an aborted try block, or to release any external resources.
+
+* User defined exceptions
+
+  Define your own exception classes to identify errors specific to your code, and that can contain details about the exception. When creating an exception class, this class must derive from [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception?view=net-5.0) and the name of the class must end with Exception. The derived classes should define at least four constructors: one parameter less constructor, one that sets the message property, and one that sets both the `Message` and `InnerException` properties. The fourth constructor is used to serialize the exception. New exception classes should be serializable.
+
+  ```csharp
+  [Serializable]
+  public class InvalidDepartmentException : Exception
+  {
+      public InvalidDepartmentException() : base() { }
+      public InvalidDepartmentException(string message) : base(message) { }
+      public InvalidDepartmentException(string message, Exception inner) : base(message, inner) { }
+  
+      // A constructor is needed for serialization when an
+      // exception propagates from a remoting server to the client.
+      protected InvalidDepartmentException(System.Runtime.Serialization.SerializationInfo info,
+          System.Runtime.Serialization.StreamingContext context) : base(info, context) { }
+  }
+  ```
+
+  Add new properties to the exception class when the data they provide is useful to resolving the exception. If new properties are added to the derived exception class, `ToString()` should be overridden to return the added information.
+
+  In a localized application, you want to have different messages depending on user culture, follow this guide to [create localized exception messages](https://docs.microsoft.com/en-us/dotnet/standard/exceptions/how-to-create-localized-exception-messages#create-localized-exception-messages).
+
+* Throwing exceptions
+
+  Exceptions are used to indicate that an error has occurred while running the program. Exception objects that describe an error are created and then thrown with the [throw keyword](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/throw). See [this list of conditions](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/creating-and-throwing-exceptions) that should throw an exception. Always remember to safeguard arguments:
+
+  ```csharp
+  _ = filePath ?? throw new ArgumentException("Parameter cannot be null", nameof(filePath));
+  ```
+
+  [Things to avoid when throwing exceptions](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/creating-and-throwing-exceptions#things-to-avoid-when-throwing-exceptions).
+
+  Do not throw System.Exception, System.SystemException, [System.ApplicationException](https://docs.microsoft.com/en-us/dotnet/api/system.applicationexception?view=net-5.0#remarks), System.NullReferenceException, or System.IndexOutOfRangeException intentionally from your own source code.
+
+* Re-throwing exceptions
+
+  Throw can also be used in a catch block to [re-throw](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/throw#re-throwing-an-exception) an exception handled in a catch block.
+
+  It is good coding practice to *add information* to an exception that is re-thrown to provide more information when debugging.
+
+  ```csharp
+  FileStream fs;
+  try
+  {
+      // Opens a text tile.
+      fs = new FileStream(@"C:\temp\data.txt", FileMode.Open);
+      var sr = new StreamReader(fs);
+
+      // A value is read from the file and output to the console.
+      string line = sr.ReadLine();
+      Console.WriteLine(line);
+  }
+  catch(FileNotFoundException e)
+  {
+      Console.WriteLine($"[Data File Missing] {e}");
+      throw new FileNotFoundException(@"[data.txt not in c:\temp directory].", e);
+  }
+  finally
+  {
+      if (fs != null)
+          fs.Close();
+  }
+  ```
+
+  It is also useful to re-throw an exception caught in a catch-block *after logging* the exception. Note that when the exception is re-thrown you just use the throw statement (without the exception), this preserves the call stack:
+
+  ```csharp
+  catch(FileNotFoundException e)
+  {
+      LogError("Could not read the database file.", e);
+      throw;
+  }
+  ```
+
+Make sure to always handle exceptions in your client code. An unhandled exception will cause your code to be terminated. Take special care in the following situations:
+
+* The user interface of an app typically initiates actions based on user interaction. Make sure to handle any exceptions thrown while performing these actions. E.g., wrap code in a button pressed handler in a try-catch block, and inform the user of any issues while gracefully handling the exception.
+
+* REST endpoints should handle any exceptions gracefully, and return a sensible information of the problem, rather than returning the exception to the client.
+
+See [best practices for exceptions](https://docs.microsoft.com/en-us/dotnet/standard/exceptions/best-practices-for-exceptions).

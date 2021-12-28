@@ -24,10 +24,13 @@ An identifier is the name you assign to a type (class, interface, struct, delega
 [Capitalize identifiers](https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/capitalization-conventions) as follows:
 
 * The *PascalCasing* convention, used for **all identifiers except parameter names**, capitalizes the first character of each word (including acronyms over two letters in length):
+
   ```csharp
   FileStream StringBuilder Days
   ```
+
 * The *camelCasing* convention, used **only for parameter names, (private) fields and method variables**, capitalizes the first character of each word except the first word:
+
   ```csharp
   public User(DateTime dateOfBirth, string userName) : base(dateOfBirth) { UserName = userName; }
   ```
@@ -68,9 +71,11 @@ Good layout uses formatting to emphasize the structure of your code and to make 
 ### Coding conventions
 
 * Use string interpolation to concatenate short strings, as shown in the following code.
+
   ```csharp
   string displayName = $"{LastName}, {FirstName}";
   ```
+
 * Use implicit typing for local variables when the type of the variable is obvious from the right side of the assignment, or when the precise type is not important. Don't use var when the type is not apparent from the right side of the assignment. Don't assume the type is clear from a method name. A variable type is considered clear if it's a new operator or an explicit cast.
 * Use implicit typing to determine the type of the loop variable in for loops.
 * Don't use implicit typing to determine the type of the loop variable in foreach loops.
@@ -78,10 +83,12 @@ Good layout uses formatting to emphasize the structure of your code and to make 
 * Use [Func<> and Action<>](https://docs.microsoft.com/en-us/dotnet/standard/delegates-lambdas) instead of defining delegate types.
 * Use a try-catch statement for most exception handling.
 * Simplify your code by using the C# [using statement](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-statement).
+
   ```csharp
   using Font font3 = new Font("Arial", 10.0f);
   byte charset3 = font3.GdiCharSet;
   ```
+
 * To avoid exceptions and increase performance by skipping unnecessary comparisons, use && instead of & and || instead of | when you perform comparisons.
 * [LINQ queries](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions#linq-queries)
   * Use meaningful names for query variables.
@@ -91,6 +98,7 @@ Good layout uses formatting to emphasize the structure of your code and to make 
   * Align query clauses under the from clause.
   * Use where clauses before other query clauses to ensure that later query clauses operate on the reduced, filtered set of data.
   * Use multiple from clauses instead of a join clause to access inner collections.
+
   ```csharp
   var scoreQuery = from student in students
                    from score in student.Scores
@@ -120,7 +128,7 @@ The Visual Studio IDE offers a number of features to guide you to high quality c
 
 ### Code clean-up
 
-You can define code style settings per-project, or for all code you edit in Visual Studio on the text editor Options page. For C# code, you can also configure Visual Studio to apply these [code style preferences](https://docs.microsoft.com/en-us/visualstudio/ide/code-styles-and-code-cleanup?view=vs-2019) using the Code Cleanup command. You can also [enforce the .NET coding conventions on build](https://docs.microsoft.com/en-us/visualstudio/ide/code-styles-and-code-cleanup?view=vs-2019) for all .NET projects. At build time, .NET code style violations will appear as warnings or errors with an "IDE" prefix. This enables you to strictly enforce consistent code styles in your codebase.
+You can define code style settings per-project, or for all code you edit in Visual Studio on the text editor Options page. For C# code, you can also configure Visual Studio to apply these [code style preferences](https://docs.microsoft.com/en-us/visualstudio/ide/code-styles-and-code-cleanup?view=vs-2019) using the `Code Cleanup` command. You can also [enforce the .NET coding conventions on build](https://docs.microsoft.com/en-us/visualstudio/ide/code-styles-and-code-cleanup?view=vs-2019) for all .NET projects. At build time, .NET code style violations will appear as warnings or errors with an "IDE" prefix. This enables you to strictly enforce consistent code styles in your codebase.
 
 ### Code analysis
 
@@ -152,7 +160,7 @@ The thresholds given in the table below will give a good indication if your code
 
 | Metric | Green | Yellow | Red
 | --- | --- | --- | ---
-| Maintainability Index	| 100-60 | 60-20 | <20
+| Maintainability Index | 100-60 | 60-20 | <20
 | Cyclomatic complexity | <10 | 10-20 | >20
 | Depth of Inheritance | <10 | 10-20 | >20
 | Class Coupling | <10 | 10-20 | >20
@@ -163,7 +171,7 @@ The thresholds given in the table below will give a good indication if your code
 ### Defensive programming
 
 * Safeguard input data
-  * Use a control that **only** allows values of the correct type to be entered, e.g., use the [DatePicker](https://docs.microsoft.com/en-gb/windows/winui/api/microsoft.ui.xaml.controls.datepicker?view=winui-3.0) to enter a date, the [ToggleSwitch](https://docs.microsoft.com/en-gb/windows/winui/api/microsoft.ui.xaml.controls.toggleswitch?view=winui-3.0) to enter a boolean or the [RatingControl](https://docs.microsoft.com/en-gb/windows/winui/api/microsoft.ui.xaml.controls.ratingcontrol?view=winui-3.0) to enter a rating.
+  * Use a control that **only** allows values of the correct type to be entered, e.g., use the [DatePicker](https://docs.microsoft.com/en-gb/windows/winui/api/microsoft.ui.xaml.controls.datepicker?view=winui-3.0) to enter a date, the [ToggleSwitch](https://docs.microsoft.com/en-gb/windows/winui/api/microsoft.ui.xaml.controls.toggleswitch?view=winui-3.0) to enter a `boolean` or the [RatingControl](https://docs.microsoft.com/en-gb/windows/winui/api/microsoft.ui.xaml.controls.ratingcontrol?view=winui-3.0) to enter a rating.
   * Validate any data that the user enters before the data is processed. Inform the user of any discrepancies in the data quality (and make sure they are corrected before proceeding).
   * Validate any data that are received through your APIs (REST endpoints). Return a [400 Bad Request](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes#4xx_client_errors) to inform the client of any discrepancies in the data quality.
   * Validate parameters that enter your library code before any execution of business code. Throw an [ArgumentException](https://docs.microsoft.com/en-us/dotnet/api/system.argumentexception?view=net-5.0) or any of the derived exception classes to inform the client of any discrepancies in the parameters provided.
@@ -204,7 +212,7 @@ The thresholds given in the table below will give a good indication if your code
 
   SQL injection is a code injection technique used to attack data-driven applications, in which malicious SQL statements are inserted into an entry field for execution, see [Technical implementations](https://en.wikipedia.org/wiki/SQL_injection#Technical_implementations) for more information.
 
-  Frameworks like [Entity Framework Core](https://docs.microsoft.com/en-us/ef/core/) used in this course, can *help* guard against these attacks, but are not foolproof,see [Prevent SQL injection attacks](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/ef/security-considerations#prevent-sql-injection-attacks).
+  Frameworks like [Entity Framework Core](https://docs.microsoft.com/en-us/ef/core/) used in this course, can *help* guard against these attacks, but are not fool proof,see [Prevent SQL injection attacks](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/ef/security-considerations#prevent-sql-injection-attacks).
 
   The solution is to use parameterized queries see [passing parameters in EF Core raw sql queries](https://docs.microsoft.com/en-us/ef/core/querying/raw-sql#passing-parameters) and [ADO.NET passing parameters](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlcommand.parameters?view=dotnet-plat-ext-6.0&viewFallbackFrom=net-5.0#definition).
 
@@ -311,7 +319,7 @@ See [best practices for exceptions](https://docs.microsoft.com/en-us/dotnet/stan
 
 For the majority of the objects that your code creates, you can rely on the .NET [garbage collector](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals) to handle memory management. However, when you create objects that include unmanaged resources, you must explicitly release those resources when you finish using them. Samples of objects that include unmanaged resources are:
 
-* Database connections (e.g., [SqlConnection](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlconnection?view=dotnet-plat-ext-6.0&viewFallbackFrom=net-5.0#examples))
+* Database connections (e.g., [`SqlConnection`](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlconnection?view=dotnet-plat-ext-6.0&viewFallbackFrom=net-5.0#examples))
 * Files
 * Fonts
 * Windows

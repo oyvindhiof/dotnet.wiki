@@ -68,25 +68,25 @@ public interface ICustomer
 }
 ```
 
-## Generic Types
+## Generic types
 
 Classes and structs, can be defined with one or more type parameters. Client code supplies the type when it creates an instance of the type, e.g., `List<T>`, **see [implementation of List](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Collections/Generic/List.cs)**.
 
 For more information, see [Generics](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics).
 
-## Static Types
+## Static types
 
 Classes (but not structs or records) can be declared as `static`. A static class can contain only static members and can't be instantiated with the `new` keyword. One copy of the class is loaded into memory when the program loads, and its members are accessed through the class name. Classes, structs, and records can contain static members.
 
-## Nested Types
+## Nested types
 
 A class, struct, or record can be nested within another class, struct, or record.
 
-## Partial Types
+## Partial types
 
 You can define part of a class, struct, or method in one code file and another part in a separate code file.
 
-## Object Initializers
+## Object initializers
 
 You can instantiate and initialize class or struct objects, and collections of objects, by assigning values to its properties.
 
@@ -95,7 +95,7 @@ You can instantiate and initialize class or struct objects, and collections of o
 var boss = new Manager(new DateTime(1918, 7, 4), "Captain America") { ClearanceLevel = 11 };
 ```
 
-## Anonymous Types
+## Anonymous types
 
 In situations where it isn't convenient or necessary to create a named class you use anonymous types. Anonymous types are defined by their named data members.
 
@@ -107,7 +107,7 @@ var v = new { Amount = 108, Message = "Hello" };
 Console.WriteLine(v.Amount + v.Message);
 ```
 
-## Extension Methods
+## Extension methods
 
 You can "extend" a class without creating a derived class by creating a separate type. That type contains methods that can be called as if they belonged to the original type.
 
@@ -124,7 +124,7 @@ int i = s.WordCount();
 
 For more information, see [Extension Methods](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/extension-methods).
 
-## Implicitly Typed Local Variables
+## Implicitly typed local variables
 
 Within a class or struct method, you can use implicit typing to instruct the compiler to determine a variable's type at compile time.
 

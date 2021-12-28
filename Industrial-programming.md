@@ -160,7 +160,7 @@ The thresholds given in the table below will give a good indication if your code
 
 ## Robustness
 
-### Defensive Programming
+### Defensive programming
 
 * Safeguard input data
   * Use a control that **only** allows values of the correct type to be entered, e.g., use the [DatePicker](https://docs.microsoft.com/en-gb/windows/winui/api/microsoft.ui.xaml.controls.datepicker?view=winui-3.0) to enter a date, the [ToggleSwitch](https://docs.microsoft.com/en-gb/windows/winui/api/microsoft.ui.xaml.controls.toggleswitch?view=winui-3.0) to enter a boolean or the [RatingControl](https://docs.microsoft.com/en-gb/windows/winui/api/microsoft.ui.xaml.controls.ratingcontrol?view=winui-3.0) to enter a rating.
@@ -208,7 +208,7 @@ The thresholds given in the table below will give a good indication if your code
 
   The solution is to use parameterized queries see [passing parameters in EF Core raw sql queries](https://docs.microsoft.com/en-us/ef/core/querying/raw-sql#passing-parameters) and [ADO.NET passing parameters](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlcommand.parameters?view=dotnet-plat-ext-6.0&viewFallbackFrom=net-5.0#definition).
 
-### Exception Handling
+### Exception handling
 
 [Exceptions](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/) are used to indicate that an error has occurred while running the program. Exception handling uses the try, catch, and finally keywords to try actions that may not succeed, to handle failures when you decide that it's reasonable to do so, and to clean up resources afterward.
 
@@ -303,6 +303,27 @@ Make sure to always handle exceptions in your client code. An unhandled exceptio
 
 * The user interface of an app typically initiates actions based on user interaction. Make sure to handle any exceptions thrown while performing these actions. E.g., wrap code in a button pressed handler in a try-catch block, and inform the user of any issues while gracefully handling the exception.
 
-* REST endpoints should handle any exceptions gracefully, and return a sensible information of the problem, rather than returning the exception to the client.
+* REST endpoints should handle any exceptions gracefully, and return sensible information of the problem, rather than returning the exception to the client.
 
 See [best practices for exceptions](https://docs.microsoft.com/en-us/dotnet/standard/exceptions/best-practices-for-exceptions).
+
+### Handling resources
+
+For the majority of the objects that your code creates, you can rely on the .NET [garbage collector](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals) to handle memory management. However, when you create objects that include unmanaged resources, you must explicitly release those resources when you finish using them. Samples of objects that include unmanaged resources are:
+
+* Database connections (e.g., [SqlConnection](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlconnection?view=dotnet-plat-ext-6.0&viewFallbackFrom=net-5.0#examples))
+* Files
+* Fonts
+* Windows
+* Network connections
+
+The [using statement](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-statement) provides a convenient syntax that ensures the correct use of IDisposable and IAsyncDisposable objects. When the lifetime of an IDisposable object is limited to a single method, you should declare and instantiate it in the using statement. The using statement calls the Dispose method on the object in the correct way, and (when you use it as shown earlier) it also causes the object itself to go out of scope as soon as Dispose is called. Within the using block, the object is read-only and can't be modified or reassigned. If the object implements IAsyncDisposable instead of IDisposable, the using statement calls the DisposeAsync and awaits the returned ValueTask.
+
+  ```csharp
+  using SqlConnection connection = new(connectionString);
+  SqlCommand command = new(queryString, connection);
+  command.Connection.Open();
+  command.ExecuteNonQuery();
+  ```
+
+Tip: Examine if a class  implements IDisposable and/or IAsyncDisposable, if that is the case you should use **using**!

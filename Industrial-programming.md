@@ -334,4 +334,4 @@ The [using statement](https://docs.microsoft.com/en-us/dotnet/csharp/language-re
   command.ExecuteNonQuery();
   ```
 
-Tip: Examine if a class  implements IDisposable and/or IAsyncDisposable, if that is the case you should use **using**!
+*Tip:* Examine if a class  implements IDisposable and/or IAsyncDisposable, if that is the case you should use **using**!

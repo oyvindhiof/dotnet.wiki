@@ -2,7 +2,7 @@
 
 Variables represent storage locations. Every variable has a type that determines what values can be stored in the variable. C# defines seven categories of variables: static variables, instance variables, array elements, value parameters, reference parameters, output parameters, and local variables. See [Variables](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/variables) for more information.
 
-## Data Types
+## Data types
 
 C# is a strongly typed language. Every variable and constant has a type, as does every expression that evaluates to a value.
 
@@ -15,7 +15,7 @@ C# provides a standard set of built-in types. These represent integers, floating
 
 Types are defined as either a **value type** or a **reference type**. Types that you define by using the **struct keyword are value types**; all the built-in numeric types are structs. Types that you define by using the **class or record keyword are reference types**. Reference types and value types have different compile-time rules, and different run-time behaviour.
 
-### Value Types
+### Value types
 
 Value type variables directly contain their values. The built-in numeric types are structs, and they have fields and methods that you can access, e.g., a variable declared as a double:
 
@@ -48,7 +48,7 @@ Check the [Choosing Between Class and Struct](https://docs.microsoft.com/en-us/d
 
 Take a closer look at the [Nullable value type](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Nullable.cs).
 
-### Reference Types
+### Reference types
 
 A type that is defined as a class, record, delegate, array, or interface is a reference type. When declaring a variable of a reference type, it contains the value null until you assign it with an instance of that type or create one using the new operator.
 
@@ -148,6 +148,7 @@ public enum Days
     Sunday    = 0b_0100_0000,  // 64
     Weekend   = Saturday | Sunday
 }
+```
 
 ### Namespaces
 

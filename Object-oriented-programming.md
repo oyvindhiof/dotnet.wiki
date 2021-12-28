@@ -29,7 +29,7 @@ Classes (but not structs) support the concept of inheritance. A class that deriv
 
 Classes may be declared as abstract, which means that one or more of their methods have no implementation. Although [abstract](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/abstract) classes cannot be instantiated directly, they can serve as base classes for other classes that provide the missing implementation. Classes can also be declared as [sealed](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/sealed) to prevent other classes from inheriting from them.
 
-``` C#
+```csharp
 public class Person
 {
     public DateTime DateOfBirth { get; private set; }
@@ -56,7 +56,7 @@ public class Manager : User
 
 Classes, structs, and records can implement multiple interfaces. To implement from an interface means that the type implements all the methods defined in the interface. For more information, see [Interfaces](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/types/interfaces) and [Tutorial: Update interfaces with default interface methods in C# 8.0](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/tutorials/default-interface-methods-versions).
 
-``` C#
+```csharp
 public interface ICustomer
 {
     IEnumerable<IOrder> PreviousOrders { get; }
@@ -90,7 +90,7 @@ You can define part of a class, struct, or method in one code file and another p
 
 You can instantiate and initialize class or struct objects, and collections of objects, by assigning values to its properties.
 
-``` C#
+```csharp
 // see Manager class defined above, the boss object's ClearanceLevel is initialized to 11 as part of the object creation
 var boss = new Manager(new DateTime(1918, 7, 4), "Captain America") { ClearanceLevel = 11 };
 ```
@@ -99,7 +99,7 @@ var boss = new Manager(new DateTime(1918, 7, 4), "Captain America") { ClearanceL
 
 In situations where it isn't convenient or necessary to create a named class you use anonymous types. Anonymous types are defined by their named data members.
 
-``` C#
+```csharp
 var v = new { Amount = 108, Message = "Hello" };
 
 // Rest the mouse pointer over v.Amount and v.Message in the following
@@ -128,7 +128,7 @@ For more information, see [Extension Methods](https://docs.microsoft.com/en-us/d
 
 Within a class or struct method, you can use implicit typing to instruct the compiler to determine a variable's type at compile time.
 
-``` C#
+```csharp
 // dateOfBirth is compiled as a DateTime
 var dateOfBirth = new DateTime(1970, 1, 1);
 ```
@@ -142,7 +142,7 @@ For more information, see [Records](https://docs.microsoft.com/en-us/dotnet/csha
 
 Record type with immutable properties:
 
-``` C#
+```csharp
 public record Person(string FirstName, string LastName);
 
 public record Person
@@ -154,7 +154,7 @@ public record Person
 
 Record type with mutable properties:
 
-``` C#
+```csharp
 public record Person
 {
     public string FirstName { get; set; } = default!;

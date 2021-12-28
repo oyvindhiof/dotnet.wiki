@@ -6,7 +6,7 @@ Variables represent storage locations. Every variable has a type that determines
 
 C# is a strongly typed language. Every variable and constant has a type, as does every expression that evaluates to a value.
 
-``` C#
+```csharp
 // variable declared (string) and initialized (given a value)
 string firstName = "Steve";
 ```
@@ -19,7 +19,7 @@ Types are defined as either a **value type** or a **reference type**. Types that
 
 Value type variables directly contain their values. The built-in numeric types are structs, and they have fields and methods that you can access, e.g., a variable declared as a double:
 
-``` C#
+```csharp
 double radius = 5.2;
 int res = radius.CompareTo(Math.PI);
 ```
@@ -52,7 +52,7 @@ Take a closer look at the [Nullable value type](https://github.com/dotnet/runtim
 
 A type that is defined as a class, record, delegate, array, or interface is a reference type. When declaring a variable of a reference type, it contains the value null until you assign it with an instance of that type or create one using the new operator.
 
-``` C#
+```csharp
 var fi = new FileInfo(@"c:\temp\sample.json");
 ```
 
@@ -134,7 +134,7 @@ The System.Enum type is the abstract base class of all enumeration types. It pro
 
 If you want an enumeration type to represent a combination of choices, define enum members for those choices such that an individual choice is a bit field, and apply the [Flags](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/enum#enumeration-types-as-bit-flags) attribute.
 
-``` C#
+```csharp
 [Flags]
 public enum Days
 {
@@ -152,9 +152,9 @@ public enum Days
 
 ### Namespaces
 
-Namespaces are logical grouping of functionality, e.g., .NET uses namespaces to organize its many classes.
+Namespaces are logical grouping of functionality, .NET uses namespaces to organize its many classes.
 
-``` C#
+```csharp
 System.Collections.Generic.List
 ```
 

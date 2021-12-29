@@ -29,3 +29,7 @@ Follow [this guide](https://docs.microsoft.com/en-us/aspnet/core/tutorials/first
 ## EF Core
 
 Entity Framework (EF) Core is a lightweight, extensible, open source and cross-platform version of the popular Entity Framework data access technology. EF Core can serve as an object-relational mapper (O/RM). The course will use EF Core 5 to support Windows Template Studio, this may change!
+
+## GitHub
+
+*Tip:* Use [GitHub](https://github.com/) to handle your source code!

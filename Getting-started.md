@@ -46,11 +46,11 @@ With EF Core, data access is performed using a model. A model is made up of enti
 
 Follow this [tutorial](https://docs.microsoft.com/en-us/ef/core/get-started/overview/first-app?tabs=visual-studio) to create a small app that performs data access against a SQLite database.
 
-Change the database from SQLite (above) to use SQL Server (a mini SQL Server is installed with visual studio) by following this [guide](https://docs.microsoft.com/en-us/ef/core/providers/?tabs=dotnet-core-cli#adding-a-database-provider-to-your-application).
+Change the database from SQLite (above) to use SQL Server (a mini SQL Server is installed with Visual Studio) by following this [guide](https://docs.microsoft.com/en-us/ef/core/providers/?tabs=dotnet-core-cli#adding-a-database-provider-to-your-application).
 
 ### API
 
-All communication from the app to the data base will go through a RESTful API. Follow this [tutorial](https://docs.microsoft.com/en-us/aspnet/core/tutorials/first-web-api?view=aspnetcore-5.0&tabs=visual-studio) to create a simple web API using ASP.NET Core.
+All communication from the app to the database will go through a RESTful API. Follow this [tutorial](https://docs.microsoft.com/en-us/aspnet/core/tutorials/first-web-api?view=aspnetcore-5.0&tabs=visual-studio) to create a simple web API using ASP.NET Core.
 
 ### WinUI 3 Desktop app
 
@@ -58,7 +58,7 @@ Follow this [tutorial](https://docs.microsoft.com/en-us/windows/apps/winui/winui
 
 ### App using Windows Template Studio
 
-[Windows Template Studio](https://github.com/microsoft/WindowsTemplateStudio) (WinTS) is a [Visual Studio 2019 Extension](https://marketplace.visualstudio.com/items?itemName=WASTeamAccount.WindowsTemplateStudio) that accelerates the creation of new Desktop apps using a wizard-based experience.
+[Windows Template Studio](https://github.com/microsoft/WindowsTemplateStudio) (WinTS) is a [Visual Studio 2019 Extension](https://marketplace.visualstudio.com/items?itemName=WASTeamAccount.WindowsTemplateStudio) that accelerates the creation of new desktop apps using a wizard-based experience.
 
 Start Visual Studio and press `File | New | Project`, set the search filters as shown in the screen dump below, and select the project template `App (WinUI 3 in Desktop)`.
 

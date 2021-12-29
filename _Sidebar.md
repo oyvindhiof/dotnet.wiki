@@ -1,4 +1,5 @@
 * [[Tools and technologies]]
+* [[Getting started]]
 * [[The basics]]
 * [[Object oriented programming]]
 * [[Industrial programming]]

@@ -32,7 +32,7 @@ A WinUI 3 desktop app communicating with one or more ASP.NET Web APIs, data stor
 
 ## Getting started
 
-Install the tools given in the [[tools and technology]] section.
+Install the tools given in the [[Tools and technologies]] section.
 
 ### Visual Studio
 

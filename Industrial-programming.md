@@ -42,6 +42,8 @@ See the detailed [naming guidelines](https://docs.microsoft.com/en-us/dotnet/sta
 Use the identifier naming conventions:
 
 * Interface names start with a capital I.
+* Add "Exception" as the suffix of every Exception class name you write.
+* Add "Async" as the suffix of every async method name you write.
 * Attribute types end with the word Attribute.
 * Enum types use a singular noun for non-flags, and a plural noun for flags.
 * Identifiers shouldn't contain two consecutive _ characters. Those names are reserved for compiler-generated identifiers.

@@ -114,7 +114,7 @@ You can "extend" a class without creating a derived class by creating a separate
 ``` csharp
 public static class MyExtensions
 {
-    public static int WordCount(this String str) => str.Split(new char[] { ' ', '.', '?' }, StringSplitOptions.RemoveEmptyEntries).Length;
+    public static int WordCount(this string str) => str.Split(new char[] { ' ', '.', '?' }, StringSplitOptions.RemoveEmptyEntries).Length;
 }
 
 // Using the extension method WordCount() as if it was part of the string class

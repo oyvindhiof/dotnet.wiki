@@ -4,11 +4,7 @@ Applications that use multithreading are more responsive to user input because t
 
 The figure below illustrates three tasks executed in parallel, completing much faster than in sequence, and more importantly allowing the UI-thread, e.g., Thread 1, to stay responsive (react to user interaction / visual updates).
 
-1. <img src=".images/Multithreading.png" width="363" height="122">
-1. <img src=".images/Multithreading.png" width="121" height="122">
-
-1. [[.images/Multithreading.png| width=363px |Multithreading]]
-1. [[.images/Multithreading.png| width=121px |Multithreading]]
+[[.images/Multithreading.png| width=363px |Multithreading]]
 
 Multithreading is, however, quite complicated to code, making them difficult to write, debug, and maintain.
 
@@ -17,7 +13,8 @@ C# 5 introduced a simplified approach, **async programming**, that leverages asy
 Asynchrony proves especially valuable for applications that access the UI thread because all UI-related activity usually shares one thread. If any process is blocked in a synchronous application, all are blocked. Your application stops responding, and you might conclude that it has failed when instead it's just waiting.
 
 The figure below illustrates how Task 1 yields for other tasks and then finishes.
-![Asynchronous programming model](.images/Asynchronous.png)
+
+[[.images/Asynchronous.png| width=717px |Asynchronous programming model]]
 
 C# has a language-level asynchronous programming model, which allows for easily writing asynchronous code. It follows what is known as the ask-based Asynchronous Pattern (TAP).
 

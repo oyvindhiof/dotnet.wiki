@@ -4,13 +4,18 @@ Applications that use multithreading are more responsive to user input because t
 
 The figure below illustrates three tasks executed in parallel, completing much faster than in sequence, and more importantly allowing the UI-thread, e.g., Thread 1, to stay responsive (react to user interaction / visual updates).
 
-![Multithreading](.images/Multithreading.png){:height="122px" width="363px"}
-![Multithreading](.images/Multithreading.png)
-<img src=".images/Multithreading.png">
-<img src="/.images/Multithreading.png">
+1. ![Multithreading](.images/Multithreading.png){:height="122px" width="363px"}
 
-[[/.images/Multithreading.png|Multithreading]]
-[[.images/Multithreading.png|Multithreading]]
+1. ![Multithreading](.images/Multithreading.png)
+
+1. <img src=".images/Multithreading.png" width="363" height="122">
+1. <img src=".images/Multithreading.png">
+
+1. <img src="/.images/Multithreading.png"> x
+
+1. [[/.images/Multithreading.png|Multithreading]]
+
+1. [[.images/Multithreading.png| width=363px |Multithreading]]
 
 Multithreading is, however, quite complicated to code, making them difficult to write, debug, and maintain.
 

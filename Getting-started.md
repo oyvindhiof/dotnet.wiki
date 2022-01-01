@@ -26,7 +26,7 @@ The course will also teach how to develop:
 
 The course will culminate with a solution that uses the following architecture:
 
-![Architecture](.images/Architecture.png)
+[[.images/Architecture.png| width=733px |Architecture]]
 
 A WinUI 3 desktop app communicating with one or more ASP.NET Web APIs, data stored in a remote SQL Server database, accessed through one or more APIs.
 
@@ -62,6 +62,7 @@ Follow this [tutorial](https://docs.microsoft.com/en-us/windows/apps/winui/winui
 
 Start Visual Studio and press `File | New | Project`, set the search filters as shown in the screen dump below, and select the project template `App (WinUI 3 in Desktop)`.
 
-![Windows Template Studio](.images/WTS.png)
+[[.images/WTS.png| width=916px |Windows Template Studio]]
+
 
 Select project type `Navigation Pane`, and add a `Settings` and a `ListDetails` page, create the project. Press `Debug | Start Debugging` or `F5`, play with the app and the code 🧑‍🚀. A good introduction to the parts created by WTS can be found [here](https://github.com/microsoft/WindowsTemplateStudio/blob/dev/docs/WinUI/readme.md).

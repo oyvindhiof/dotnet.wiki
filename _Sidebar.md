@@ -4,4 +4,5 @@
 * [[Object oriented programming]]
 * [[Industrial programming]]
 * [[Asynchronous programming]]
+* [[Entity framework]]
 * [[RESTful services]]

@@ -140,7 +140,7 @@ Entity Framework Core uses Language-Integrated Query (LINQ) to query data from t
 The sample below illustrates how to retrieve all books:
 
 ```csharp
-using (var context = new LibrarygContext())
+using (var context = new LibraryContext())
 {
     var books = context.Books.ToList();
 }
@@ -155,7 +155,7 @@ The context keeps track of changes, these changes are written to the database wh
 The sample below illustrates how to add a book and save it to the database:
 
 ```csharp
-using (var db = new LibrarygContext())
+using (var db = new LibraryContext())
 {
     var book = new Book { Title = "Captain America Comics #1" };
     db.Books.Add(book);

@@ -120,14 +120,25 @@ The sample below illustrates how to seed the database with a book with two autho
 ```csharp
 protected override void OnModelCreating(ModelBuilder modelBuilder)
 {
-    _ = modelBuilder.Entity<Book>().HasData(
-        new { BookId = 1, Title = "Captain America Comics #1" });
+    modelBuilder.Entity<Book>().HasData(new Book { BookId = 1, Title = "Captain America Comics #1" });
 
-    _ = modelBuilder.Entity<Author>().HasData(
-        new { BookId = 1, AuthorId = 1, FirstName = "Joe", LastName = "Simon" });
+    modelBuilder.Entity<Author>().HasData(new Author { AuthorId = 1, FirstName = "Joe", LastName = "Simon" });
+    modelBuilder.Entity<Author>().HasData(new Author { AuthorId = 2, FirstName = "Jack", LastName = "Kirby" });
 
-    _ = modelBuilder.Entity<Author>().HasData(
-        new { BookId = 1, AuthorId = 2, FirstName = "Jack", LastName = "Kirby" });
+    modelBuilder.Entity<Author>()
+        .HasMany(a => a.Books)
+        .WithMany(b => b.Authors)
+        .UsingEntity<Dictionary<string, object>>(
+            "AuthorBook",
+            r => r.HasOne<Book>().WithMany().HasForeignKey("BooksBookId"),
+            l => l.HasOne<Author>().WithMany().HasForeignKey("AuthorsAuthorId"),
+            je =>
+            {
+                je.HasKey("AuthorsAuthorId", "BooksBookId");
+                je.HasData(
+                    new { AuthorsAuthorId = 1, BooksBookId = 1 },
+                    new { AuthorsAuthorId = 2, BooksBookId = 1 });
+            });
 }
 ```
 
@@ -137,13 +148,13 @@ See [Data Seeding](https://docs.microsoft.com/en-us/ef/core/modeling/data-seedin
 
 Entity Framework Core uses Language-Integrated Query (LINQ) to query data from the database. LINQ allows you to use C# (or your .NET language of choice) to write strongly typed queries. It uses your derived context and entity classes to reference database objects. EF Core passes a representation of the LINQ query to the database provider. Database providers in turn translate it to database-specific query language (for example, SQL for a relational database). Queries are always executed against the database even if the entities returned in the result already exist in the context.
 
-The sample below illustrates how to retrieve all books:
+The sample below illustrates how to retrieve all books, with all authors of each book:
 
 ```csharp
-using (var context = new LibraryContext())
-{
-    var books = context.Books.ToList();
-}
+using var context = new LibraryContext();
+var books = context.Books
+    .Include(book => book.Authors)
+    .ToList();
 ```
 
 See [Querying Data](https://docs.microsoft.com/en-us/ef/core/querying/) and [Basic LINQ Query Operations](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq/basic-linq-query-operations) for more information on querying the database using EF.
@@ -155,12 +166,10 @@ The context keeps track of changes, these changes are written to the database wh
 The sample below illustrates how to add a book and save it to the database:
 
 ```csharp
-using (var db = new LibraryContext())
-{
-    var book = new Book { Title = "Captain America Comics #1" };
-    db.Books.Add(book);
-    db.SaveChanges();
-}
+using var context = new LibraryContext();
+var book = new Book { Title = "Captain America Comics #" };
+db.Books.Add(book);
+db.SaveChanges();
 ```
 
 See [Saving Data](https://docs.microsoft.com/en-us/ef/core/saving/) for more information on saving data to the database using EF.

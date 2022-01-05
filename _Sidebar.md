@@ -5,4 +5,5 @@
 * [[Industrial programming]]
 * [[Asynchronous programming]]
 * [[Entity framework]]
+* [[LINQ]]
 * [[RESTful services]]

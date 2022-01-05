@@ -7,3 +7,4 @@
 * [[Entity framework]]
 * [[LINQ]]
 * [[RESTful services]]
+* [[MVVM]]

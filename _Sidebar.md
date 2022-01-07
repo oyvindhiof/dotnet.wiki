@@ -8,3 +8,4 @@
 * [[LINQ]]
 * [[RESTful services]]
 * [[MVVM]]
+* [[IoC]]

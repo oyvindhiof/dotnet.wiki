@@ -108,6 +108,12 @@ Good layout uses formatting to emphasize the structure of your code and to make 
                    select new { Last = student.LastName, score }  ;
     ```  
 
+### Don't repeat yourself (DRY)
+
+The DRY principle is stated as "Every piece of knowledge must have a single, unambiguous, authoritative representation within a system". Rather than duplicating logic, encapsulate it in a programming construct. Make this construct the single authority over this behaviour, and have any other part of the application that requires this behaviour use the new construct.
+
+Violations of DRY are typically referred to as WET solutions, commonly taken to stand for "write everything twice" (alternatively "write every time", "we enjoy typing" or "waste everyone's time").
+
 ## UX guidelines
 
 Part of the course is to build an app, a windows desktop app. Microsoft offers several technologies to create an app for Windows 11, see [Overview of app development options](https://docs.microsoft.com/en-us/windows/apps/get-started).

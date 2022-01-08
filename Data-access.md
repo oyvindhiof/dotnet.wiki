@@ -34,7 +34,7 @@ The above sample code illustrates the use of the [`ConnectionStringBuilder`](htt
 
 Executes a command against a data source. The base class for [`SqlCommand`](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlcommand) is the abstract [`DbCommand`](https://docs.microsoft.com/en-us/dotnet/api/system.data.common.dbcommand) class.
 
-Exposes a collection of parameters, an important technique to safeguard against SQL injection, see [[Industrial-programming#defensive-programming]]
+Exposes a collection of parameters, an important technique to safeguard against SQL injection, see [[defensive programming|Industrial-programming#defensive-programming]]
 
 The command can execute in the scope of an [`SqlTransaction`](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqltransaction), transactions ensure that all or non of the database operations inside the transaction either completes successfully or are rolled back.
 

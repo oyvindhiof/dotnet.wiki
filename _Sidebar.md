@@ -5,6 +5,7 @@
 * [[Industrial programming]]
 * [[Asynchronous programming]]
 * [[Entity framework]]
+* [[Data access]]
 * [[LINQ]]
 * [[RESTful services]]
 * [[MVVM]]

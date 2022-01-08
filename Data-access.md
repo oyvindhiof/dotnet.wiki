@@ -23,7 +23,7 @@ SqlConnectionStringBuilder connectionStringBuilder = new()
     InitialCatalog = "Library.Database"
 };
 using SqlConnection connection = new(connectionStringBuilder.ToString());
-SqlCommand command = new("select count(*) from dbo.Books", connection);
+SqlCommand command = new("SELECT COUNT(*) FROM dbo.Books", connection);
 connection.Open();
 var res = command.ExecuteScalar();
 ```
@@ -45,7 +45,7 @@ Reads a forward-only, read-only stream of data from a data source. The base clas
 ```csharp
 SqlConnectionStringBuilder connectionStringBuilder = new() { DataSource = @"(LocalDb)\MSSQLLocalDB", InitialCatalog = "Library.Database" };
 using SqlConnection connection = new(connectionStringBuilder.ToString());
-SqlCommand command = new("select * from dbo.Books", connection);
+SqlCommand command = new("SELECT BookId, Title FROM dbo.Books", connection);
 connection.Open();
 using SqlDataReader reader = command.ExecuteReader();
 while (reader.Read())
@@ -65,15 +65,13 @@ SqlConnectionStringBuilder connectionStringBuilder = new() { DataSource = @"(Loc
 using SqlConnection connection = new(connectionStringBuilder.ToString());
 DataSet dataSet = new();
 
-SqlDataAdapter adapter = new() { SelectCommand = new SqlCommand("select * from dbo.Books", connection) };
+SqlDataAdapter adapter = new() { SelectCommand = new SqlCommand("SELECT BookId, Title FROM dbo.Books", connection) };
 adapter.Fill(dataSet, "Books");
 
-var row = dataSet.Tables["Books"].NewRow();
-row.ItemArray = new object[2] { 1, "Captain America Comics #2" };
-dataSet.Tables["Books"].Rows.Add(row);
+dataSet.Tables["Books"].Rows.Add(new object[2] { null, "Captain America Comics #2" });
 
 SqlCommandBuilder builder = new(adapter);
-adapter.Update(dataSet, "Books");
+int affectedRows = adapter.Update(dataSet, "Books");
 ```
 
 ## DataSet

@@ -34,7 +34,7 @@ The above sample code illustrates the use of the [`ConnectionStringBuilder`](htt
 
 Executes a command against a data source. The base class for [`SqlCommand`](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlcommand) is the abstract [`DbCommand`](https://docs.microsoft.com/en-us/dotnet/api/system.data.common.dbcommand) class.
 
-Exposes a collection of parameters, an important technique to safeguard against SQL injection, see [[Industrial programming#Defensive programming]]
+Exposes a collection of parameters, an important technique to safeguard against SQL injection, see [[Industrial-programming#defensive-programming]]
 
 The command can execute in the scope of an [`SqlTransaction`](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqltransaction), transactions ensure that all or non of the database operations inside the transaction either completes successfully or are rolled back.
 
@@ -80,6 +80,6 @@ adapter.Update(dataSet, "Books");
 
 The ADO.NET [`DataSet`](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/dataset-datatable-dataview/) is explicitly designed for data access independent of any data source. As a result, it can be used with multiple and differing data sources, used with XML data, or used to manage data local to the application. The `DataSet` contains a collection of one or more `DataTable` objects consisting of rows and columns of data, and also primary key, foreign key, constraint, and relation information about the data in the `DataTable` objects, see figure above.
 
-See section above on [[Data access#DataAdapter|DataAdapter]] for samples on how to work with the `DataSet`.
+See section above on [[DataAdapter|Data-access#dataadapter]] for samples on how to work with the `DataSet`.
 
 In order to decide whether to use a `DataReader` or a `DataSet`, consider the type of functionality that your application requires follow the recommendations in the [Choosing a DataReader or a DataSet](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/ado-net-architecture#choosing-a-datareader-or-a-dataset) section.

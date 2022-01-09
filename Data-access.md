@@ -56,9 +56,9 @@ while (reader.Read())
 
 Populates a `DataSet` and resolves updates with the data source. The base class for [`SqlDataAdapter`](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqldataadapter) is the abstract [`DbDataAdapter`](https://docs.microsoft.com/en-us/dotnet/api/system.data.common.dataadapter) class.
 
-Use the [`SqlCommandBuilder`](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlcommandbuilder) to automatically generates single-table commands that are used to reconcile changes made to a DataSet with the associated SQL Server database.
+Use the [`SqlCommandBuilder`](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlcommandbuilder) to automatically generate single-table commands for the `DataAdapter` to reconcile changes made to a DataSet with the associated SQL Server database.
 
-The sample below illustrates the use of both the `CommandBuilder` and the `DataAdapter` to populates a `DataSet` and resolves updates with the data source.
+The sample below illustrates the use of both the `CommandBuilder` and the `DataAdapter` to populate a `DataSet` and resolve updates in the data source.
 
 ```csharp
 SqlConnectionStringBuilder connectionStringBuilder = new() { DataSource = @"(LocalDb)\MSSQLLocalDB", InitialCatalog = "Library.Database" };
@@ -80,4 +80,4 @@ The ADO.NET [`DataSet`](https://docs.microsoft.com/en-us/dotnet/framework/data/a
 
 See section above on [[DataAdapter|Data-access#dataadapter]] for samples on how to work with the `DataSet`.
 
-In order to decide whether to use a `DataReader` or a `DataSet`, consider the type of functionality that your application requires follow the recommendations in the [Choosing a DataReader or a DataSet](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/ado-net-architecture#choosing-a-datareader-or-a-dataset) section.
+In order to decide whether to use a `DataReader` or a `DataSet`, consider the type of functionality that your application requires and follow the recommendations in the [Choosing a DataReader or a DataSet](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/ado-net-architecture#choosing-a-datareader-or-a-dataset) section.

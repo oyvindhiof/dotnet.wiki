@@ -81,3 +81,7 @@ The ADO.NET [`DataSet`](https://docs.microsoft.com/en-us/dotnet/framework/data/a
 See section above on [[DataAdapter|Data-access#dataadapter]] for samples on how to work with the `DataSet`.
 
 In order to decide whether to use a `DataReader` or a `DataSet`, consider the type of functionality that your application requires and follow the recommendations in the [Choosing a DataReader or a DataSet](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/ado-net-architecture#choosing-a-datareader-or-a-dataset) section.
+
+## Samples
+
+Check out the [ADO.NET code examples](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/ado-net-code-examples).

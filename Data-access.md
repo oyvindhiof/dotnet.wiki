@@ -36,7 +36,7 @@ Executes a command against a data source. The base class for [`SqlCommand`](http
 
 Exposes a collection of parameters, an important technique to safeguard against SQL injection, see [[defensive programming|Industrial-programming#defensive-programming]]
 
-The command can execute in the scope of an [`SqlTransaction`](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqltransaction), transactions ensure that all or non of the database operations inside the transaction either completes successfully or are rolled back.
+The command can execute in the scope of an [`SqlTransaction`](https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqltransaction), transactions ensure that all or non of the database operations inside the transaction either completes successfully or are rolled back. The classical case is transferring money from account A to B, you include both the withdrawal from A and the deposit into B in a transaction to ensure that either *both succeed* (transfer ok) or *both fail* (no transfer) - you would not want to end up in some middle ground.
 
 ### DataReader
 

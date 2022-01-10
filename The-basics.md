@@ -111,11 +111,14 @@ An [enumeration type](https://docs.microsoft.com/en-us/dotnet/csharp/language-re
 
 There are many advantages to using enums in your code:
 
-* **Readability**; Easier to understand code referring to Days.Weekend, rather than the value 96.
+* **Readability**
+  Easier to understand code referring to Days.Weekend, rather than the value 96.
 
-* **Maintainability** Easier to perform search / replace.
+* **Maintainability**
+  Easier to perform search / replace.
 
-* **Safer** Limited set of values to choose from. Allows the [IntelliSense of the IDE](https://docs.microsoft.com/en-us/visualstudio/ide/using-intellisense?view=vs-2019) to autofill cases for switch statements.
+* **Safer**
+  Limited set of values to choose from. Allows the [IntelliSense of the IDE](https://docs.microsoft.com/en-us/visualstudio/ide/using-intellisense?view=vs-2019) to autofill cases for switch statements.
 
 ```csharp
 public enum Day

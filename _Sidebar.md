@@ -8,5 +8,6 @@
 * [[Data access]]
 * [[LINQ]]
 * [[RESTful services]]
+* [[Windows desktop app]]
 * [[MVVM]]
 * [[IoC]]

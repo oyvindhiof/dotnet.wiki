@@ -6,9 +6,9 @@ WinUI 3 is the native UI platform component that ships with the Windows App SDK 
 
 [[.images/WinUI-3-platform.png| width=789px |WinUI 3 platform]]
 
-In the following we'll assume that you've completed the tutorial above.
-
 ## Generated classes
+
+In the following we'll assume that you've completed the tutorial above, and refer to files generated when you ran the tutorial.
 
 ### The application class
 

@@ -1,4 +1,4 @@
-The [Windows UI Library (WinUI) 3](https://microsoft.github.io/microsoft-ui-xaml/) is the latest and recommended user interface (UI) framework for Windows desktop apps. By incorporating the [Fluent Design System](https://www.microsoft.com/design/fluent/#/) into all experiences, controls, and styles, WinUI provides consistent, intuitive, and accessible experiences using the latest UI patterns.
+The [Windows UI Library (WinUI) 3](https://microsoft.github.io/microsoft-ui-xaml/) is the latest and recommended [user interface (UI) framework for Windows desktop apps](https://docs.microsoft.com/en-gb/windows/apps/develop/user-interface?tabs=winui-3). By incorporating the [Fluent Design System](https://www.microsoft.com/design/fluent/#/) into all experiences, controls, and styles, WinUI provides consistent, intuitive, and accessible experiences using the latest UI patterns.
 
 Going forward you'll se the concept of Packaged and Unpackaged apps, in this course we'll be developing `C# Packaged` apps. Follow this [tutorial](https://docs.microsoft.com/en-us/windows/apps/winui/winui3/create-your-first-winui3-app?pivots=winui3-packaged-csharp) to create your first WinUI 3 app.
 

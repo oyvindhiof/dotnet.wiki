@@ -167,7 +167,7 @@ The sample below illustrates how to add a book and save it to the database:
 
 ```csharp
 using var context = new LibraryContext();
-var book = new Book { Title = "Captain America Comics #" };
+var book = new Book { Title = "Captain America Comics #2" };
 db.Books.Add(book);
 db.SaveChanges();
 ```

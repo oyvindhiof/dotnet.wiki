@@ -29,3 +29,7 @@ Model classes are typically used in conjunction with services or repositories th
 ## MVVM Toolkit
 
 The [Windows Template Studio](https://github.com/microsoft/WindowsTemplateStudio) extension supports the [MVVM pattern for WinUI 3 Apps development](https://github.com/microsoft/WindowsTemplateStudio/blob/dev/docs/WinUI/frameworks/mvvmtoolkit.md) that this course will use. The `Microsoft.Toolkit.Mvvm` package is a modern, fast, and modular MVVM library. The package contains a collection of standard, self-contained, lightweight types that provide a starting implementation for building modern apps using the MVVM pattern. These types alone are usually enough for many users to build apps without needing additional external references.
+
+## From data bindings to MVVM
+
+See the article [From Data Bindings to MVVM](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/xaml-basics/data-bindings-to-mvvm) for a good introduction to the MVVM pattern.

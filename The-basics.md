@@ -107,7 +107,7 @@ Switching on enums allows the IDE to autofill cases for you!
 
 C# provides a number of operators, see the article on [C# operators](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/) for a complete list. Many of them are supported by the built-in types and allow you to perform basic operations with values of those types.
 
-Some very useful operators are listed in the following sections.
+Useful operators are listed in the following sections.
 
 ### Null-coalescing operator
 
@@ -147,6 +147,10 @@ A?.B?.Do(C);
 
 The conditional operator `?:`, also known as the ternary conditional operator, evaluates a Boolean expression and returns the result of one of the two expressions, depending on whether the Boolean expression evaluates to `true` or `false`.
 
+```csharp
+var investmentColor = balance < 0 ? "Red" : "Black";
+```
+
 ### Lambda operator
 
 In [lambda expressions](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions), the lambda operator `=>` separates the input parameters on the left side from the lambda body on the right side.
@@ -155,29 +159,6 @@ In [lambda expressions](https://docs.microsoft.com/en-us/dotnet/csharp/language-
 int[] numbers = { 4, 7, 10 };
 int product = numbers.Aggregate(1, (int interim, int next) => interim * next);
 Console.WriteLine(product);    // output: 280
-```
-
-### Expression body definition
-
-An expression body definition has the following general syntax:
-
-```csharp
-member => expression;
-```
-
-The following example shows an expression body definition for a `Person.ToString` method:
-
-```csharp
-public override string ToString() => $"{fname} {lname}".Trim();
-```
-
-It's a shorthand version of the following method definition:
-
-```csharp
-public override string ToString()
-{
-   return $"{fname} {lname}".Trim();
-}
 ```
 
 ### await operator
@@ -263,3 +244,26 @@ public enum Days
 ```
 
 For more information on use and declaration of attributes, see the [Attributes](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/attributes/#common-uses-for-attributes) section.
+
+### Expression body definition
+
+An expression body definition has the following general syntax:
+
+```csharp
+member => expression;
+```
+
+The following example shows an expression body definition for a `Person.ToString` method:
+
+```csharp
+public override string ToString() => $"{fname} {lname}".Trim();
+```
+
+It's a shorthand version of the following method definition:
+
+```csharp
+public override string ToString()
+{
+   return $"{fname} {lname}".Trim();
+}
+```

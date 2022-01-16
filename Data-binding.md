@@ -1,6 +1,6 @@
 Data binding is the process that establishes a connection between the app UI and the data it displays.
 
-There are two kinds of binding, and they're both typically declared in UI markup (XAML). You can choose to use either the [`{x:Bind}` markup extension](https://docs.microsoft.com/en-US/windows/uwp/xaml-platform/x-bind-markup-extension) or the [`{Binding}` markup extension](https://docs.microsoft.com/en-US/windows/uwp/xaml-platform/binding-markup-extension). And you can even use a mixture of the two in the same app—even on the same UI element. {x:Bind} is new for Windows 10 and it has better performance.
+There are two kinds of binding, and they're both typically declared in UI markup (XAML). You can choose to use either the [`{x:Bind}` markup extension](https://docs.microsoft.com/en-US/windows/uwp/xaml-platform/x-bind-markup-extension) or the [`{Binding}` markup extension](https://docs.microsoft.com/en-US/windows/uwp/xaml-platform/binding-markup-extension). And you can even use a mixture of the two in the same app, even on the same UI element. {x:Bind} is new for Windows 10 and it has better performance.
 
 See [this](https://docs.microsoft.com/en-US/windows/uwp/data-binding/data-binding-in-depth#xbind-and-binding-feature-comparison) section for a feature comparison of `{x:bind}` and `{Binding}`.
 
@@ -33,7 +33,7 @@ When data binding is declared on XAML elements, with the `{Binding}` markup exte
 
 When the `x:Bind` XAML extension is used, the binding context will default to the class itself. Examine the `ListDetailsPage` page from the tutorial (given in the start of this article), the [`ListDetailsView`](https://docs.microsoft.com/en-us/windows/communitytoolkit/controls/masterdetailsview) control is the *target object* and the control's `ItemsSource` property is the *target property*.
 
-```csharp
+```xml
 ItemsSource="{x:Bind ViewModel.SampleItems}"
 ```
 
@@ -43,7 +43,7 @@ The *binding source* is resolved by examining the `ListDetailsPage` class for a 
 
 The direction of the data flow (from source to target and vice versa) is controlled by the [`Mode`](https://docs.microsoft.com/en-us/dotnet/api/system.windows.data.binding.mode) of the binding, e.g. examine the `ListDetailsView` control's `SelectedItem` property:
 
-```csharp
+```xml
 SelectedItem="{x:Bind ViewModel.Selected, Mode=TwoWay}"
 ```
 
@@ -68,7 +68,7 @@ In the sample above the `ItemsSource` is bound to the `SampleItems` property whi
 
 `{x:Bind}` supports a feature called event binding. With this feature, you can specify the handler for an event using a binding, e.g., a Click event. Most controls that executes a command, e.g. a `Button` support the `Command` property, e.g., examine the `SettingsPage` page's `RadioButton` control's `Command` property (line 24):
 
-```csharp
+```xml
 Command="{x:Bind ViewModel.SwitchThemeCommand}"
 ```
 
@@ -82,9 +82,9 @@ You easily create commands by using the [`RelayCommand`](https://docs.microsoft.
 
 ## Data templating
 
-The `DataTemplate` controls the presentation of data, templates are typically applied to any elements that should be styled before they are presented in the UI. Examine the `ListDetailsPage` page's `ListDetailsView` control's `ItemTemplate` property (line 94):
+The `DataTemplate` controls the presentation of data, templates are typically applied to any element that should be styled before presented in the UI. Examine the `ListDetailsPage` page's `ListDetailsView` control's `ItemTemplate` property (line 94):
 
-```csharp
+```xml
 ItemTemplate="{StaticResource ItemTemplate}"
 ```
 

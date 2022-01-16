@@ -10,4 +10,6 @@
 * [[RESTful services]]
 * [[IoC]]
 * [[Windows desktop app]]
+* [[XAML]]
+* [[Data binding]]
 * [[MVVM]]

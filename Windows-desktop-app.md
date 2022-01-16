@@ -62,6 +62,10 @@ Follow this [tutorial](https://github.com/microsoft/WindowsTemplateStudio/blob/d
 
 This will set up a a lot of boilerplate code, accelerating the creation of your desktop app. Open the `README.md` file to get an introduction to the projects created for you.
 
+The template supports [four different app styles](https://github.com/microsoft/WindowsTemplateStudio/blob/dev/docs/WinUI/readme.md#project-types); Blank, Blank Advances, Navigation Pane and MenuBar. It also supports [a number of page styles](https://github.com/microsoft/WindowsTemplateStudio/blob/dev/docs/WinUI/readme.md#pages); Blank, Content Grid, Data Grid, List Details, Settings and WebView.
+
+See the [Windows Template Studio documentation](https://github.com/microsoft/WindowsTemplateStudio/blob/dev/docs/WinUI/readme.md) for more information.
+
 ## Localizing the app
 
 The following article offers guidelines if you'd like to [Localize your WinUI 3 app](https://docs.microsoft.com/en-us/windows/apps/winui/winui3/localize-winui3-app).

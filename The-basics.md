@@ -103,6 +103,87 @@ Switching on enums allows the IDE to autofill cases for you!
 * The [return](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/statements/jump-statements#the-return-statement) statement: terminates execution of the function in which it appears and returns control to the caller.
 * The [goto](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/statements/jump-statements#the-goto-statement) statement: transfers control to a statement that is marked by a label. (Not commonly used)
 
+## Operators
+
+C# provides a number of operators, see the article on [C# operators](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/) for a complete list. Many of them are supported by the built-in types and allow you to perform basic operations with values of those types.
+
+Some very useful operators are listed in the following sections.
+
+### Null-coalescing operator
+
+The null-coalescing operator `??` returns the value of its left-hand operand if it isn't `null`; otherwise, it evaluates the right-hand operand and returns its result. The `??` operator doesn't evaluate its right-hand operand if the left-hand operand evaluates to non-null.
+
+```csharp
+int? a = null;
+int b = a ?? -1;
+```
+
+Use the `??=` operator to replace the code of the form
+
+```csharp
+if (variable is null)
+{
+    variable = expression;
+}
+```
+
+with the following code:
+
+```csharp
+variable ??= expression;
+```
+
+### Null-conditional operators
+
+The null-conditional operator applies a member access, `?.`, or element access, `?[]`, operation to its operand only if that operand evaluates to non-null; otherwise, it returns `null`
+
+The null-conditional operators are short-circuiting. That is, if one operation in a chain of conditional member or element access operations returns `null`, the rest of the chain doesn't execute. In the following example, `B` is not evaluated if `A` evaluates to null and `C` is not evaluated if `A` or `B` evaluates to null:
+
+```csharp
+A?.B?.Do(C);
+```
+
+### Ternary conditional operator
+
+The conditional operator `?:`, also known as the ternary conditional operator, evaluates a Boolean expression and returns the result of one of the two expressions, depending on whether the Boolean expression evaluates to `true` or `false`.
+
+### Lambda operator
+
+In [lambda expressions](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions), the lambda operator `=>` separates the input parameters on the left side from the lambda body on the right side.
+
+```csharp
+int[] numbers = { 4, 7, 10 };
+int product = numbers.Aggregate(1, (int interim, int next) => interim * next);
+Console.WriteLine(product);    // output: 280
+```
+
+### Expression body definition
+
+An expression body definition has the following general syntax:
+
+```csharp
+member => expression;
+```
+
+The following example shows an expression body definition for a `Person.ToString` method:
+
+```csharp
+public override string ToString() => $"{fname} {lname}".Trim();
+```
+
+It's a shorthand version of the following method definition:
+
+```csharp
+public override string ToString()
+{
+   return $"{fname} {lname}".Trim();
+}
+```
+
+### await operator
+
+See section on [[Asynchronous programming]].
+
 ## Miscellaneous
 
 ### Enumerations

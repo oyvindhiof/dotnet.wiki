@@ -148,7 +148,7 @@ A?.B?.Do(C);
 The conditional operator `?:`, also known as the ternary conditional operator, evaluates a Boolean expression and returns the result of one of the two expressions, depending on whether the Boolean expression evaluates to `true` or `false`.
 
 ```csharp
-var investmentColor = balance < 0 ? "Red" : "Black";
+var investmentColor = balance < 0 ? Color.Red : Color.Black;
 ```
 
 ### Lambda operator

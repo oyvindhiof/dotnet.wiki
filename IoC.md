@@ -1,4 +1,4 @@
-.NET supports the dependency injection (DI) software design pattern, which is a technique for achieving [Inversion of Control (IoC)](https://docs.microsoft.com/en-gb/dotnet/architecture/modern-web-apps-azure/architectural-principles#dependency-inversion) between classes and their dependencies.
+.NET supports the dependency injection (DI) software design pattern, which is a technique for achieving [Inversion of Control (IoC)](https://docs.microsoft.com/en-gb/dotnet/architecture/modern-web-apps-azure/architectural-principles#dependency-inversion) between classes and their dependencies, see the article on [MVVM and IoC](https://docs.microsoft.com/en-us/windows/communitytoolkit/mvvm/ioc).
 
 Hard-coded dependencies, are problematic and should be avoided for the following reasons:
 

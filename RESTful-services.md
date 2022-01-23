@@ -99,21 +99,21 @@ doesn’t exist, the web server can return HTTP `404 (Not Found)`.
 
 * Model validation
 
-ASP.NET Core provides several built-in [[attributes|The basics#Attributes]] for [[model validation|Entity framework#Use data annotations to configure a model]] see the section on [built-in attributes](https://docs.microsoft.com/en-us/aspnet/core/mvc/models/validation#built-in-attributes).
+  ASP.NET Core provides several built-in [[attributes|The basics#Attributes]] for [[model validation|Entity framework#Use data annotations to configure a model]] see the section on [built-in attributes](https://docs.microsoft.com/en-us/aspnet/core/mvc/models/validation#built-in-attributes).
 
-Model state represents errors that come from two subsystems: model binding and model validation. Errors that originate from model binding are generally data conversion errors. For example, an "x" is entered in an integer field. Model validation occurs after model binding and reports errors where data doesn't conform to business rules.
+  Model state represents errors that come from two subsystems: model binding and model validation. Errors that originate from model binding are generally data conversion errors. For example, an "x" is entered in an integer field. Model validation occurs after model binding and reports errors where data doesn't conform to business rules.
 
-In the sample below a Title with less than 1 character or more than 50 will cause an automatic validation and set the `ModelState.IsValid` to false, causing the controller to respond with a HTTP 400 response containing error details.
+  In the sample below a Title with less than 1 character or more than 50 will cause an automatic validation and set the `ModelState.IsValid` to false, causing the controller to respond with a HTTP 400 response containing error details.
 
-```csharp
-public class Book
-{
-    public int BookId { get; set; }
-    [Required]
-    [StringLength(50, MinimumLength = 1)]
-    public string Title { get; set; }
-    public Author Author { get; set; }
-}
+  ```csharp
+  public class Book
+  {
+      public int BookId { get; set; }
+      [Required]
+      [StringLength(50, MinimumLength = 1)]
+      public string Title { get; set; }
+      public Author Author { get; set; }
+  }
 
 ## Useful resources
 

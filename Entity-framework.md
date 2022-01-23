@@ -183,3 +183,5 @@ See [Saving Data](https://docs.microsoft.com/en-us/ef/core/saving/) for more inf
 * If the context instance is created by a dependency injection container, it is usually the responsibility of the container to dispose the context.
 * If the context is created in application code, remember to dispose of the context when it is no longer required.
 * By default, the context manages connections to the database. The context opens and closes connections as needed. For example, the context opens a connection to execute a query, and then closes the connection when all the result sets have been processed.
+* To hide the details of how exactly the data is saved or retrieved from the underlying data source, you *may* use the `Repository Pattern` abstraction, see this article on [Repository Pattern in ASP.NET Core REST API
+](https://www.pragimtech.com/blog/blazor/rest-api-repository-pattern/) for more information.

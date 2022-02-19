@@ -268,7 +268,7 @@ A try statement can contain more than one catch block. The first catch statement
   Exceptions are used to indicate that an error has occurred while running the program. Exception objects that describe an error are created and then thrown with the [throw keyword](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/throw). See [this list of conditions](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/creating-and-throwing-exceptions) that should throw an exception. Always remember to safeguard arguments:
 
   ```csharp
-  _ = filePath ?? throw new ArgumentException("Parameter cannot be null", nameof(filePath));
+  _ = filePath ?? throw new ArgumentNullException("Parameter cannot be null", nameof(filePath));
   ```
 
   [Things to avoid when throwing exceptions](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/creating-and-throwing-exceptions#things-to-avoid-when-throwing-exceptions).

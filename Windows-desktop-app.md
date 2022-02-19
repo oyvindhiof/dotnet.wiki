@@ -54,6 +54,8 @@ See the section on [[Data binding]] for more information.
 
 [Windows Template Studio](https://github.com/microsoft/WindowsTemplateStudio) (WinTS) is a [Visual Studio 2019 Extension](https://marketplace.visualstudio.com/items?itemName=WASTeamAccount.WindowsTemplateStudio) that accelerates the creation of new Desktop apps using a wizard-based experience.
 
+Support for .NET 6 and Visual Studio 2022 is on [WTS' roadmap](https://github.com/microsoft/TemplateStudio/blob/dev/docs/roadmap.md).
+
 WTS uses the [[MVVM]] pattern to structure your code in a very maintainable fashion.
 
 Follow [this guide](https://github.com/microsoft/WindowsTemplateStudio/blob/dev/docs/getting-started-extension.md#prerequisites-for-winui-3) to install required components, use the latest version of Visual Studio 2019. Download the extension as described [here](https://github.com/microsoft/WindowsTemplateStudio/blob/dev/docs/getting-started-extension.md#download-the-extension).

@@ -16,7 +16,9 @@ Follow [this guide](https://docs.microsoft.com/en-us/visualstudio/install/instal
 
 ## Windows Template Studio
 
-[Windows Template Studio](https://github.com/microsoft/WindowsTemplateStudio) (WinTS) is a [Visual Studio 2019 Extension](https://marketplace.visualstudio.com/items?itemName=WASTeamAccount.WindowsTemplateStudio) that accelerates the creation of new Desktop apps using a wizard-based experience.
+[Windows Template Studio (WTS)](https://github.com/microsoft/WindowsTemplateStudio) (WinTS) is a [Visual Studio 2019 Extension](https://marketplace.visualstudio.com/items?itemName=WASTeamAccount.WindowsTemplateStudio) that accelerates the creation of new Desktop apps using a wizard-based experience.
+
+Support for .NET 6 and Visual Studio 2022 is on [WTS' roadmap](https://github.com/microsoft/TemplateStudio/blob/dev/docs/roadmap.md).
 
 Follow [this guide](https://github.com/microsoft/WindowsTemplateStudio/blob/dev/docs/getting-started-extension.md#prerequisites-for-winui-3) to install required components, use the latest version of Visual Studio 2019. Download the extension as described [here](https://github.com/microsoft/WindowsTemplateStudio/blob/dev/docs/getting-started-extension.md#download-the-extension).
 
